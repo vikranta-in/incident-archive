@@ -1,49 +1,30 @@
-import { supabase } from '@/lib/supabase';
-import { PROFESSIONS, INCIDENT_TYPES, STATUSES } from '@/lib/constants';
-import IncidentCard from '@/components/IncidentCard';
+import AddIncidentForm from '@/components/AddIncidentForm';
+import { logout } from './actions';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export const dynamic = 'force-dynamic';
 
-type SP = { q?: string; type?: string; profession?: string; status?: string };
-
-export default async function Home({ searchParams }: { searchParams: Promise<SP> }) {
-  const sp = await searchParams;
-  let query = supabase.from('incident_search').select('*')
-    .order('incident_date', { ascending: false, nullsFirst: false }).limit(60);
-
-  const q = sp.q?.replace(/[,()%*\\]/g, ' ').trim();
-  if (q) query = query.or(`figure_name.ilike.%${q}%,project_title.ilike.%${q}%,title.ilike.%${q}%`);
-  if (sp.type) query = query.eq('incident_type', sp.type);
-  if (sp.profession) query = query.eq('profession', sp.profession);
-  if (sp.status) query = query.eq('status', sp.status);
-
-  const { data, error } = await query;
-  const sel = 'rounded border bg-white p-2 text-sm';
-
+export default async function Admin() {
+  const { data } = await supabaseAdmin().from('incident_search')
+    .select('id,title,figure_name,published,source_count').order('title').limit(30);
   return (
-    <>
-      <form className="mb-6 grid gap-2 md:grid-cols-5">
-        <input name="q" defaultValue={sp.q} placeholder="Search name, movie or title…" className={`${sel} md:col-span-2`} />
-        <select name="type" defaultValue={sp.type ?? ''} className={sel}>
-          <option value="">All incident types</option>
-          {INCIDENT_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
-        </select>
-        <select name="profession" defaultValue={sp.profession ?? ''} className={sel}>
-          <option value="">All professions</option>
-          {PROFESSIONS.map((p) => <option key={p} value={p} className="capitalize">{p}</option>)}
-        </select>
-        <select name="status" defaultValue={sp.status ?? ''} className={sel}>
-          <option value="">All statuses</option>
-          {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-        </select>
-        <button className="rounded bg-stone-900 p-2 text-sm text-white md:col-span-5 md:w-32">Search</button>
-      </form>
-
-      {error && <p className="text-red-600">Could not load entries.</p>}
-      {data?.length === 0 && <p className="text-stone-500">No entries match.</p>}
-      <div className="grid gap-4 md:grid-cols-2">
-        {data?.map((i) => <IncidentCard key={i.id} i={i} />)}
+    <div className="space-y-8">
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-semibold">Admin dashboard</h1>
+        <form action={logout}><button className="text-sm underline">Log out</button></form>
       </div>
-    </>
+      <AddIncidentForm />
+      <section>
+        <h2 className="mb-2 font-semibold">Recent entries</h2>
+        <ul className="divide-y rounded border bg-white text-sm">
+          {data?.map((i) => (
+            <li key={i.id} className="flex justify-between p-2">
+              <a href={`/incidents/${i.id}`} className="underline">{i.figure_name}: {i.title}</a>
+              <span>{i.published ? 'Published' : 'Draft'} · {i.source_count} sources</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
