@@ -3,7 +3,7 @@ import { useActionState, useState } from 'react';
 import { createIncident, type FormState } from '@/app/admin/actions';
 import { PROFESSIONS, INCIDENT_TYPES, STATUSES, SOURCE_KINDS } from '@/lib/constants';
 
-const inp = 'w-full rounded border bg-white p-2 text-sm';
+const inp = 'field';
 
 export default function AddIncidentForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(createIncident, {});
@@ -29,10 +29,10 @@ export default function AddIncidentForm() {
       <textarea name="response_summary" rows={2} className={inp} placeholder="Person's public response / apology / clarification" />
       <input name="censor_action" className={inp} placeholder="Censor board / regulatory action (with reference)" />
 
-      <fieldset className="space-y-3 rounded border p-3">
+      <fieldset className="space-y-3 rounded-xl border border-white/10 p-3">
         <legend className="px-1 text-sm font-semibold">Sources (minimum 2)</legend>
         {rows.map((r) => (
-          <div key={r} className="grid gap-2 rounded bg-stone-100 p-2 md:grid-cols-6">
+          <div key={r} className="grid gap-2 rounded-xl bg-white/5 p-2 md:grid-cols-6">
             <select name="source_kind" className={inp}>{SOURCE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}</select>
             <input name="source_url" placeholder="URL (https://…)" className={`${inp} md:col-span-3`} />
             <input name="source_label" placeholder="Label" className={inp} />
@@ -40,19 +40,19 @@ export default function AddIncidentForm() {
             <input name="source_ts" type="number" placeholder="Start (seconds)" className={inp} />
             <input name="source_archive" placeholder="Archive.org / archive.ph URL" className={`${inp} md:col-span-4`} />
             {rows.length > 2 && (
-              <button type="button" onClick={() => setRows(rows.filter((x) => x !== r))} className="text-sm text-red-700">Remove</button>
+              <button type="button" onClick={() => setRows(rows.filter((x) => x !== r))} className="text-sm text-red-400">Remove</button>
             )}
           </div>
         ))}
-        <button type="button" onClick={() => setRows([...rows, Math.max(...rows) + 1])} className="text-sm text-blue-700">+ Add source</button>
+        <button type="button" onClick={() => setRows([...rows, Math.max(...rows) + 1])} className="text-sm text-violet-400">+ Add source</button>
       </fieldset>
 
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="published" /> Publish now (leave unchecked to save as draft)
       </label>
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
-      {state.ok && <p className="text-sm text-green-700">{state.ok}</p>}
-      <button disabled={pending} className="rounded bg-stone-900 px-4 py-2 text-white disabled:opacity-50">
+      {state.ok && <p className="text-sm text-emerald-400">{state.ok}</p>}
+      <button disabled={pending} className="btn-primary">
         {pending ? 'Saving…' : 'Save entry'}
       </button>
     </form>
