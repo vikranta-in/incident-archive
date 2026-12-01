@@ -20,3 +20,11 @@ export const SOURCE_KINDS = [
 ];
 export const label = (list: { value: string; label: string }[], v: string) =>
   list.find((x) => x.value === v)?.label ?? v;
+
+// TODO: replace with your real contact address
+export const CONTACT_EMAIL = 'corrections@your-domain.com';
+
+export const MISSION_HEADLINE =
+  'A civilisation that has endured invasion and colonial rule deserves an accurate public record.';
+export const MISSION_BODY =
+  'Hindu communities carry centuries of invasion, colonial rule and cultural disconnection. We believe that history makes it worth recording, carefully and without exaggeration, when public figures mock, misrepresent or demean Hindu faith. This archive documents what was said or shown, links the primary sources, and includes the person\u2019s own response. It does not claim to know anyone\u2019s intent. Readers can judge for themselves.';

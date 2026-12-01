@@ -23,11 +23,5 @@ export function buildMedia(rows: any[] | null | undefined) {
   return m;
 }
 
-export function avatarStyle(name: string) {
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return { background: `linear-gradient(135deg,hsl(${h} 80% 55%),hsl(${(h + 50) % 360} 80% 45%))` };
-}
-
 export const initials = (n: string) =>
   n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();

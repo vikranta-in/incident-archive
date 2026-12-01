@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="mx-auto grid max-w-[1500px] gap-x-5 gap-y-10 px-5 pt-40 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, k) => (
         <div key={k}>
           <div className="skeleton aspect-video rounded-2xl" />

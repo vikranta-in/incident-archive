@@ -14,11 +14,11 @@ async function login(formData: FormData) {
 export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
   return (
-    <form action={login} className="panel fade-up mx-auto mt-20 max-w-sm space-y-4 p-7">
+    <form action={login} className="panel fade-up mx-auto mt-40 max-w-sm space-y-4 p-8">
       <h1 className="text-xl font-bold">Admin login</h1>
       <input type="password" name="password" required className="field" placeholder="Password" />
-      {sp.error && <p className="text-sm text-red-400">Incorrect password.</p>}
-      <button className="btn-primary w-full">Sign in</button>
+      {sp.error && <p className="text-sm text-fg underline">Incorrect password.</p>}
+      <button className="btn w-full justify-center">Sign in</button>
     </form>
   );
 }

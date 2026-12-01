@@ -29,10 +29,10 @@ export default function AddIncidentForm() {
       <textarea name="response_summary" rows={2} className={inp} placeholder="Person's public response / apology / clarification" />
       <input name="censor_action" className={inp} placeholder="Censor board / regulatory action (with reference)" />
 
-      <fieldset className="space-y-3 rounded-xl border border-white/10 p-3">
+      <fieldset className="space-y-3 rounded-xl border border-line p-3">
         <legend className="px-1 text-sm font-semibold">Sources (minimum 2)</legend>
         {rows.map((r) => (
-          <div key={r} className="grid gap-2 rounded-xl bg-white/5 p-2 md:grid-cols-6">
+          <div key={r} className="grid gap-2 rounded-xl bg-fg/5 p-2 md:grid-cols-6">
             <select name="source_kind" className={inp}>{SOURCE_KINDS.map((k) => <option key={k.value} value={k.value}>{k.label}</option>)}</select>
             <input name="source_url" placeholder="URL (https://…)" className={`${inp} md:col-span-3`} />
             <input name="source_label" placeholder="Label" className={inp} />
@@ -40,19 +40,19 @@ export default function AddIncidentForm() {
             <input name="source_ts" type="number" placeholder="Start (seconds)" className={inp} />
             <input name="source_archive" placeholder="Archive.org / archive.ph URL" className={`${inp} md:col-span-4`} />
             {rows.length > 2 && (
-              <button type="button" onClick={() => setRows(rows.filter((x) => x !== r))} className="text-sm text-red-400">Remove</button>
+              <button type="button" onClick={() => setRows(rows.filter((x) => x !== r))} className="text-sm text-fg">Remove</button>
             )}
           </div>
         ))}
-        <button type="button" onClick={() => setRows([...rows, Math.max(...rows) + 1])} className="text-sm text-violet-400">+ Add source</button>
+        <button type="button" onClick={() => setRows([...rows, Math.max(...rows) + 1])} className="text-sm text-fg underline">+ Add source</button>
       </fieldset>
 
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="published" /> Publish now (leave unchecked to save as draft)
       </label>
       {state.error && <p className="text-sm text-red-600">{state.error}</p>}
-      {state.ok && <p className="text-sm text-emerald-400">{state.ok}</p>}
-      <button disabled={pending} className="btn-primary">
+      {state.ok && <p className="text-sm text-fg">{state.ok}</p>}
+      <button disabled={pending} className="btn">
         {pending ? 'Saving…' : 'Save entry'}
       </button>
     </form>
